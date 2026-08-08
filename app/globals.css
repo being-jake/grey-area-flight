@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #12282b;
+  --cream: #fff1cf;
+  --coral: #ff755f;
+  --mint: #66d2b6;
+  --line: rgba(255, 241, 207, 0.23);
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100%; overflow: hidden; }
+
+body {
+  background: #102d30;
+  color: var(--cream);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  overscroll-behavior: none;
+}
+
+button, a { font: inherit; }
+
+.game-page {
+  position: relative;
+  width: 100vw;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(102, 210, 182, .19), transparent 32%),
+    radial-gradient(circle at 80% 76%, rgba(255, 117, 95, .18), transparent 36%),
+    linear-gradient(145deg, #173d3e, #0e292c 66%, #0b2225);
+  user-select: none;
+}
+
+.game-page::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-radial-gradient(circle at 15% 35%, rgba(255,255,255,.07) 0 1px, transparent 1px 8px),
+    repeating-radial-gradient(circle at 80% 65%, rgba(255,117,95,.05) 0 1px, transparent 1px 11px);
+  opacity: .18;
+  z-index: 12;
+}
+
+.game-stage { position: absolute; inset: 0; cursor: pointer; touch-action: manipulation; }
+.game-stage canvas { width: 100%; height: 100%; display: block; }
+
+.topbar {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px clamp(22px, 4vw, 58px);
+  border-bottom: 1px solid var(--line);
+  pointer-events: none;
+}
+
+.wordmark {
+  color: var(--cream);
+  text-decoration: none;
+  font-weight: 780;
+  letter-spacing: -.035em;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wordmark-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 18px rgba(255,117,95,.8); }
+.top-note, .controls, .hud-label, .eyebrow, footer, .ticker { font-family: var(--font-geist-mono), monospace; text-transform: lowercase; }
+.top-note { font-size: 11px; color: rgba(255,241,207,.58); letter-spacing: .08em; }
+
+.hud {
+  position: absolute;
+  z-index: 10;
+  top: 92px;
+  right: clamp(22px, 4vw, 58px);
+  display: flex;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.hud > div {
+  min-width: 82px;
+  padding: 11px 14px 10px;
+  background: rgba(12, 35, 37, .56);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  backdrop-filter: blur(16px);
+}
+
+.hud-label { display: block; font-size: 9px; letter-spacing: .13em; color: var(--mint); margin-bottom: 3px; }
+.hud strong { font-size: 22px; line-height: 1; font-weight: 650; }
+
+.panel {
+  position: absolute;
+  z-index: 20;
+  left: clamp(22px, 7vw, 110px);
+  top: 50%;
+  width: min(570px, calc(100vw - 44px));
+  transform: translateY(-47%);
+  padding: clamp(26px, 4vw, 48px);
+  background: rgba(255, 241, 207, .94);
+  color: var(--ink);
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 28px;
+  box-shadow: 0 34px 100px rgba(2, 17, 19, .36);
+  backdrop-filter: blur(16px);
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 241, 207, .94);
+  right: -13px;
+  top: 38%;
+  transform: rotate(45deg);
+  border-radius: 4px;
+}
+
+.eyebrow, .judged-by { margin: 0 0 18px; font-size: 10px; letter-spacing: .12em; color: #507071; }
+.panel h1 { margin: 0; font-size: clamp(48px, 6.4vw, 88px); line-height: .88; letter-spacing: -.072em; font-weight: 730; text-wrap: balance; }
+.panel h1.verdict { font-size: clamp(42px, 5vw, 72px); }
+.intro { max-width: 46ch; margin: 24px 0 28px; color: #3e5b5c; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.52; }
+
+.play-button {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+  border-radius: 16px;
+  padding: 16px 18px;
+  background: var(--coral);
+  color: var(--ink);
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: inset 0 -3px rgba(120, 34, 27, .16);
+  transition: transform .18s ease, filter .18s ease;
+}
+
+.play-button:hover { transform: translateY(-2px); filter: saturate(1.15); }
+.play-button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.play-button span { font-size: 22px; }
+.controls { text-align: center; font-size: 9px; letter-spacing: .1em; color: #789091; margin: 15px 0 0; }
+
+.ticker {
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  right: 0;
+  bottom: 46px;
+  display: flex;
+  gap: 15vw;
+  white-space: nowrap;
+  padding: 11px 0 10px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgba(8, 28, 30, .26);
+  color: rgba(255,241,207,.53);
+  font-size: 9px;
+  letter-spacing: .11em;
+  animation: drift 18s linear infinite;
+  pointer-events: none;
+}
+
+.ticker span::before { content: "✦"; color: var(--coral); margin-right: 15vw; }
+
+footer {
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46px;
+  padding: 0 clamp(22px, 4vw, 58px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgba(255,241,207,.4);
+  font-size: 9px;
+  letter-spacing: .07em;
+  pointer-events: none;
+}
+
+@keyframes drift { from { transform: translateX(-8%); } to { transform: translateX(-42%); } }
+
+@media (max-width: 720px) {
+  .game-page { min-height: 520px; }
+  .topbar { padding: 18px 20px; }
+  .top-note { display: none; }
+  .hud { top: 68px; right: 18px; }
+  .hud > div { min-width: 64px; padding: 9px 11px; }
+  .hud strong { font-size: 18px; }
+  .panel { left: 18px; width: calc(100vw - 36px); top: auto; bottom: 102px; transform: none; padding: 25px 23px 21px; border-radius: 23px; }
+  .panel::before { display: none; }
+  .panel h1 { font-size: clamp(43px, 14vw, 68px); }
+  .intro { margin: 18px 0 21px; font-size: 14px; }
+  footer span:last-child { display: none; }
+}
+
+@media (max-height: 700px) and (min-width: 721px) {
+  .panel { padding: 26px 32px; }
+  .panel h1 { font-size: 58px; }
+  .intro { margin: 15px 0 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker { animation: none; }
+  .play-button { transition: none; }
+}
