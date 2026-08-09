@@ -12,3 +12,8 @@ output "bucket_name" {
   description = "private s3 origin bucket"
   value       = aws_s3_bucket.site.id
 }
+
+output "scores_api_url" {
+  description = "public on-demand leaderboard api"
+  value       = aws_lambda_function_url.scores_api.function_url
+}

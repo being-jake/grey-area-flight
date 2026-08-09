@@ -46,3 +46,4 @@ yarn-error.log*
 *.tfstate
 *.tfstate.*
 *.tfplan
+**/scores-api.zip

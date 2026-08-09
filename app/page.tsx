@@ -9,7 +9,7 @@ type ScoreRow = { handle: string; score: number };
 type Challenge = { day: string; target: number; by: string } | null;
 type Gate = { group: THREE.Group; gapY: number; gapSize: number; scored: boolean; wobble: number };
 
-const API_ORIGIN = "https://grey-area-flight.eoinpm.chatgpt.site";
+const API_ORIGIN = "";
 const OPINIONS = [
   ["ship it", "needs context"], ["genius", "absolute slop"], ["safe", "interesting"],
   ["founder mode", "go to bed"], ["real jake", "sassier jake"], ["yes", "ah here now"],
@@ -130,6 +130,10 @@ export default function Home() {
     setHandle(cleaned);
     handleRef.current = cleaned;
     localStorage.setItem("grey-flight-handle", cleaned);
+  };
+
+  const editHandle = (value: string) => {
+    setHandle(value.replace(/[^a-zA-Z0-9 _.-]/g, "").slice(0, 18));
   };
 
   const submitScore = useCallback(async (newScore: number) => {
@@ -431,7 +435,7 @@ export default function Home() {
             ) : (
               <><p className="judged-by">judgment delivered by {judge}</p><h1 className="verdict">{verdict}.</h1><p className="intro">{score} nuance collected. {challenge ? (score > challenge.target ? `you beat ${challenge.by}. deeply irritating.` : `${challenge.by} remains smug by ${challenge.target - score}.`) : "now make it somebody else’s problem."}</p></>
             )}
-            <label className="handle-field">flying as<input value={handle} maxLength={18} onChange={(event) => saveHandle(event.target.value)} onBlur={(event) => saveHandle(event.target.value)} /></label>
+            <label className="handle-field">flying as<input value={handle === "anonymous" ? "" : handle} placeholder="anonymous" maxLength={18} onChange={(event) => editHandle(event.target.value)} onBlur={(event) => saveHandle(event.target.value)} /></label>
             <button className="play-button" type="button" onClick={() => actionRef.current()}>{mode === "over" ? "appeal verdict" : "enter the grey area"}<span aria-hidden="true">↗</span></button>
             {mode === "over" && <button className="share-button" type="button" onClick={shareChallenge}>challenge the gc<span>{shareStatus || "copy link"}</span></button>}
             <p className="controls">tap anywhere · space · ↑ · w</p>

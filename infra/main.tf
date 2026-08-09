@@ -139,3 +139,95 @@ resource "aws_s3_object" "site" {
     : "public, max-age=31536000, immutable"
   )
 }
+
+resource "aws_dynamodb_table" "scores" {
+  name         = "grey-area-flight-scores"
+  billing_mode = "PAY_PER_REQUEST"
+  hash_key     = "day"
+  range_key    = "player_id"
+
+  attribute {
+    name = "day"
+    type = "S"
+  }
+
+  attribute {
+    name = "player_id"
+    type = "S"
+  }
+}
+
+resource "aws_iam_role" "scores_api" {
+  name = "grey-area-flight-scores-api"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect    = "Allow"
+      Principal = { Service = "lambda.amazonaws.com" }
+      Action    = "sts:AssumeRole"
+    }]
+  })
+}
+
+resource "aws_iam_role_policy" "scores_api" {
+  name = "grey-area-flight-scores-api"
+  role = aws_iam_role.scores_api.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect   = "Allow"
+        Action   = ["dynamodb:PutItem", "dynamodb:Query"]
+        Resource = aws_dynamodb_table.scores.arn
+      },
+      {
+        Effect   = "Allow"
+        Action   = ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"]
+        Resource = "arn:aws:logs:*:*:*"
+      }
+    ]
+  })
+}
+
+data "archive_file" "scores_api" {
+  type        = "zip"
+  source_file = "${path.module}/lambda/index.mjs"
+  output_path = "${path.module}/scores-api.zip"
+}
+
+resource "aws_lambda_function" "scores_api" {
+  function_name    = "grey-area-flight-scores-api"
+  role             = aws_iam_role.scores_api.arn
+  runtime          = "nodejs22.x"
+  handler          = "index.handler"
+  filename         = data.archive_file.scores_api.output_path
+  source_code_hash = data.archive_file.scores_api.output_base64sha256
+  memory_size      = 128
+  timeout          = 5
+
+  environment {
+    variables = { SCORES_TABLE = aws_dynamodb_table.scores.name }
+  }
+}
+
+resource "aws_lambda_function_url" "scores_api" {
+  function_name      = aws_lambda_function.scores_api.function_name
+  authorization_type = "NONE"
+
+  cors {
+    allow_origins = ["*"]
+    allow_methods = ["GET", "POST"]
+    allow_headers = ["content-type"]
+    max_age       = 300
+  }
+}
+
+resource "aws_lambda_permission" "scores_api_public" {
+  statement_id           = "AllowPublicFunctionUrl"
+  action                 = "lambda:InvokeFunctionUrl"
+  function_name          = aws_lambda_function.scores_api.function_name
+  principal              = "*"
+  function_url_auth_type = "NONE"
+}
