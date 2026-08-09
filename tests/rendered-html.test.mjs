@@ -30,6 +30,8 @@ test("ships the complete three.js game loop and removes starter preview", async 
   assert.match(source, /createGate/);
   assert.match(source, /endGame/);
   assert.match(source, /grey-flight-best/);
+  assert.match(source, /lambda-url\.eu-west-1\.on\.aws/);
+  assert.match(source, /placeholder="anonymous"/);
   assert.match(source, /keydown/);
   assert.match(source, /onPointerDown/);
   await assert.rejects(access(new URL("../app/_sites-preview", import.meta.url)));

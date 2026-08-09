@@ -9,7 +9,7 @@ type ScoreRow = { handle: string; score: number };
 type Challenge = { day: string; target: number; by: string } | null;
 type Gate = { group: THREE.Group; gapY: number; gapSize: number; scored: boolean; wobble: number };
 
-const API_ORIGIN = "";
+const API_ORIGIN = "https://ky2qcvgswap6oxznmo55qmt42q0dimhm.lambda-url.eu-west-1.on.aws";
 const OPINIONS = [
   ["ship it", "needs context"], ["genius", "absolute slop"], ["safe", "interesting"],
   ["founder mode", "go to bed"], ["real jake", "sassier jake"], ["yes", "ah here now"],
