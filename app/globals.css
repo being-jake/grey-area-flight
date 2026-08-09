@@ -104,7 +104,7 @@ button, a { font: inherit; }
   z-index: 20;
   left: clamp(22px, 7vw, 110px);
   top: 50%;
-  width: min(570px, calc(100vw - 44px));
+  width: min(830px, calc(100vw - 44px));
   transform: translateY(-47%);
   padding: clamp(26px, 4vw, 48px);
   background: rgba(255, 241, 207, .94);
@@ -113,6 +113,9 @@ button, a { font: inherit; }
   border-radius: 28px;
   box-shadow: 0 34px 100px rgba(2, 17, 19, .36);
   backdrop-filter: blur(16px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(210px, .7fr);
+  gap: clamp(24px, 4vw, 48px);
 }
 
 .panel::before {
@@ -131,6 +134,31 @@ button, a { font: inherit; }
 .panel h1 { margin: 0; font-size: clamp(48px, 6.4vw, 88px); line-height: .88; letter-spacing: -.072em; font-weight: 730; text-wrap: balance; }
 .panel h1.verdict { font-size: clamp(42px, 5vw, 72px); }
 .intro { max-width: 46ch; margin: 24px 0 28px; color: #3e5b5c; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.52; }
+
+.handle-field {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin: -8px 0 16px;
+  color: #507071;
+  font: 700 10px/1 var(--font-geist-mono), monospace;
+  letter-spacing: .1em;
+  text-transform: lowercase;
+}
+
+.handle-field input {
+  min-width: 0;
+  border: 1px solid rgba(18, 40, 43, .18);
+  border-radius: 10px;
+  padding: 9px 11px;
+  background: rgba(255,255,255,.4);
+  color: var(--ink);
+  font: 700 13px/1 var(--font-geist-mono), monospace;
+  outline: none;
+}
+
+.handle-field input:focus { border-color: var(--coral); box-shadow: 0 0 0 3px rgba(255,117,95,.16); }
 
 .play-button {
   position: relative;
@@ -153,7 +181,63 @@ button, a { font: inherit; }
 .play-button:hover { transform: translateY(-2px); filter: saturate(1.15); }
 .play-button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .play-button span { font-size: 22px; }
+.share-button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 9px;
+  padding: 12px 15px;
+  border: 1px solid rgba(18,40,43,.18);
+  border-radius: 13px;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 780;
+  cursor: pointer;
+}
+.share-button span { color: #668081; font: 600 9px/1 var(--font-geist-mono), monospace; text-transform: lowercase; }
 .controls { text-align: center; font-size: 9px; letter-spacing: .1em; color: #789091; margin: 15px 0 0; }
+
+.scoreboard {
+  align-self: stretch;
+  padding-left: clamp(20px, 3vw, 34px);
+  border-left: 1px solid rgba(18,40,43,.14);
+}
+
+.scoreboard-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  color: #507071;
+  font: 700 10px/1 var(--font-geist-mono), monospace;
+  letter-spacing: .1em;
+  text-transform: lowercase;
+}
+
+.scoreboard-title button { border: 0; padding: 3px; background: transparent; color: #507071; cursor: pointer; font-size: 18px; }
+.scoreboard ol { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.scoreboard li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; padding: 6px 8px; border-radius: 9px; font: 670 12px/1 var(--font-geist-mono), monospace; }
+.scoreboard li:nth-child(1) { background: rgba(255,117,95,.16); }
+.scoreboard li span { display: flex; min-width: 0; align-items: center; gap: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scoreboard li b { color: var(--coral); font-size: 9px; }
+.scoreboard li strong { font-size: 15px; }
+.scoreboard li.empty-score { color: #789091; font-size: 10px; line-height: 1.4; white-space: normal; }
+
+.challenge-ribbon {
+  position: absolute;
+  z-index: 19;
+  top: 88px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: var(--coral);
+  color: var(--ink);
+  box-shadow: 0 10px 34px rgba(2,17,19,.28);
+  font: 800 10px/1 var(--font-geist-mono), monospace;
+  white-space: nowrap;
+}
 
 .ticker {
   position: absolute;
@@ -203,10 +287,15 @@ footer {
   .hud { top: 68px; right: 18px; }
   .hud > div { min-width: 64px; padding: 9px 11px; }
   .hud strong { font-size: 18px; }
-  .panel { left: 18px; width: calc(100vw - 36px); top: auto; bottom: 102px; transform: none; padding: 25px 23px 21px; border-radius: 23px; }
+  .panel { left: 18px; width: calc(100vw - 36px); top: auto; bottom: 84px; max-height: calc(100svh - 152px); overflow-y: auto; transform: none; padding: 24px 22px 20px; border-radius: 23px; display: block; }
   .panel::before { display: none; }
   .panel h1 { font-size: clamp(43px, 14vw, 68px); }
   .intro { margin: 18px 0 21px; font-size: 14px; }
+  .scoreboard { margin-top: 18px; padding: 17px 0 0; border-left: 0; border-top: 1px solid rgba(18,40,43,.14); }
+  .scoreboard ol { grid-template-columns: 1fr 1fr; }
+  .challenge-ribbon { top: 66px; max-width: calc(100vw - 36px); overflow: hidden; text-overflow: ellipsis; }
+  .ticker { bottom: 38px; }
+  footer { height: 38px; }
   footer span:last-child { display: none; }
 }
 

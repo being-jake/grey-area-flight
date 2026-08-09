@@ -1,4 +1,9 @@
-// Intentionally empty by default.
-// Add Drizzle tables here when the site actually needs a database.
-// See examples/d1/db/schema.ts for an opt-in example.
-export {};
+import { integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
+
+export const scores = sqliteTable("scores", {
+  day: text("day").notNull(),
+  playerId: text("player_id").notNull(),
+  handle: text("handle").notNull(),
+  score: integer("score").notNull(),
+  updatedAt: text("updated_at").notNull(),
+}, (table) => [primaryKey({ columns: [table.day, table.playerId] })]);

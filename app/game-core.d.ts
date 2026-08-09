@@ -1,0 +1,10 @@
+export type Challenge = { day: string; target: number; by: string };
+export type CourseGate = { gapY: number; opinionIndex: number; judgeIndex: number; wobble: number; index: number };
+export function utcDay(date?: Date): string;
+export function dayNumber(day: string): number;
+export function hashSeed(value: string): number;
+export function seededRandom(seed: number): () => number;
+export function dailyCourse(day: string, count?: number): CourseGate[];
+export function cleanHandle(value: string): string;
+export function parseChallenge(search: string): Challenge | null;
+export function challengeUrl(origin: string, day: string, score: number, handle: string): string;
