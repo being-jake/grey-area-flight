@@ -198,14 +198,15 @@ data "archive_file" "scores_api" {
 }
 
 resource "aws_lambda_function" "scores_api" {
-  function_name    = "grey-area-flight-scores-api"
-  role             = aws_iam_role.scores_api.arn
-  runtime          = "nodejs22.x"
-  handler          = "index.handler"
-  filename         = data.archive_file.scores_api.output_path
-  source_code_hash = data.archive_file.scores_api.output_base64sha256
-  memory_size      = 128
-  timeout          = 5
+  function_name                  = "grey-area-flight-scores-api"
+  role                           = aws_iam_role.scores_api.arn
+  runtime                        = "nodejs22.x"
+  handler                        = "index.handler"
+  filename                       = data.archive_file.scores_api.output_path
+  source_code_hash               = data.archive_file.scores_api.output_base64sha256
+  memory_size                    = 128
+  timeout                        = 5
+  reserved_concurrent_executions = 2
 
   environment {
     variables = { SCORES_TABLE = aws_dynamodb_table.scores.name }
