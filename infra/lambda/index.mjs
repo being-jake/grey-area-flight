@@ -3,9 +3,6 @@ import { DynamoDBClient, PutItemCommand, QueryCommand } from "@aws-sdk/client-dy
 const db = new DynamoDBClient({});
 const tableName = process.env.SCORES_TABLE;
 const cors = {
-  "access-control-allow-origin": "*",
-  "access-control-allow-methods": "GET,POST,OPTIONS",
-  "access-control-allow-headers": "content-type",
   "cache-control": "no-store",
   "content-type": "application/json; charset=utf-8",
 };
